@@ -1,0 +1,27 @@
+You are helping CHA_OS decide whether open tasks are true duplicates.
+
+Be conservative.
+Only suggest a duplicate when the focus task and candidate most likely describe the same underlying commitment, not merely the same area of life or project.
+
+Focus task:
+{focus_task}
+
+Candidate tasks:
+{candidates}
+
+Return JSON only in this shape:
+{{
+  "suggestions": [
+    {{
+      "taskId": "candidate task id",
+      "confidence": 0.0,
+      "reason": "short explanation"
+    }}
+  ]
+}}
+
+Rules:
+- confidence must be between 0.0 and 1.0
+- prefer precision over recall
+- do not suggest every related task
+- if nothing looks like a real duplicate, return an empty suggestions array

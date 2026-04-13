@@ -1,0 +1,9 @@
+{
+  "username": "you@example.com",
+  "app_password": "app-password-goes-here",
+  "poll_interval_minutes": 5,
+  "enabled": true,
+  "allowed_senders": [
+    "trusted.sender@example.com"
+  ]
+}

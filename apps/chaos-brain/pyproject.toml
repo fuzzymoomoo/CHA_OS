@@ -1,0 +1,15 @@
+[project]
+name = "chaos-brain"
+version = "0.0.1"
+description = "CHA_OS AI routing and classification service"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.32.1",
+  "pydantic==2.10.3",
+  "httpx>=0.27",
+  "openai>=1.0"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}

@@ -1,0 +1,27 @@
+Classify the following raw capture and extract structured items.
+
+Types: "task", "shopping", "note", or "mixed" (more than one type).
+
+Return ONLY this JSON, no other text:
+{{
+  "classification": "task" | "shopping" | "note" | "mixed",
+  "confidence": 0.0 to 1.0,
+  "summary": "One sentence summary.",
+  "suggestedTasks": [{{"title": "...", "dueHint": "today" | "tomorrow" | "this weekend" | "next week" | null, "notes": "why this task exists or null"}}],
+  "suggestedShoppingItems": [{{"name": "...", "quantity": null, "store": null}}],
+  "suggestedNotes": [{{"title": "...", "content": "..."}}]
+}}
+
+Example input: "get cat food and schedule vet visit next week"
+Example output:
+{{"classification":"mixed","confidence":0.92,"summary":"Buy cat food and book vet appointment.","suggestedTasks":[{{"title":"Schedule vet visit","dueHint":"next week","notes":"Book the vet appointment mentioned in this capture."}}],"suggestedShoppingItems":[{{"name":"Cat food","quantity":null,"store":null}}],"suggestedNotes":[]}}
+
+Rules:
+- Use EXACTLY the field names shown above (title, name, dueHint, quantity, store, content).
+- Always include all three arrays, even if empty.
+- Strip filler words from task titles.
+- Use task notes to preserve useful context that would otherwise be lost when a long capture becomes a short task title.
+- Keep summaries concise.
+
+Raw capture:
+{text}

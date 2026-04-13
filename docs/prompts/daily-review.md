@@ -1,0 +1,1 @@
+Summarize the day, highlight unfinished items, and propose a small top 3 for tomorrow.

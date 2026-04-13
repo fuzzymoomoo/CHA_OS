@@ -1,0 +1,9 @@
+{
+  "provider_priority": [
+    "local-llm",
+    "claude-cli",
+    "heuristic"
+  ],
+  "local_llm_model": "llama3.2:3b-instruct-q4_K_M",
+  "local_llm_url": "http://localhost:11434"
+}

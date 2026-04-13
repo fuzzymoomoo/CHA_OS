@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CaptureItem",
+  "type": "object",
+  "required": [
+    "id",
+    "createdAt",
+    "sourceType",
+    "rawContent",
+    "transcript",
+    "status",
+    "tags"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sourceType": {
+      "type": "string"
+    },
+    "rawContent": {
+      "type": "string"
+    },
+    "transcript": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "aiType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "aiConfidence": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "aiSummary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "linkedProjectId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

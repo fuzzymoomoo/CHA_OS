@@ -1,0 +1,425 @@
+{
+  "name": "chaos-hub",
+  "displayName": "CHA_OS Hub",
+  "description": "A personal capture and triage hub for CHA_OS.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:chaos.dashboard"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "CHA_OS",
+      "properties": {
+        "chaos.captureServiceBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8765",
+          "description": "Base URL for the CHA_OS Capture service."
+        },
+        "chaos.brainServiceBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8766",
+          "description": "Base URL for the CHA_OS Brain service."
+        },
+        "chaos.chronos.google.clientId": {
+          "type": "string",
+          "default": "",
+          "description": "Google OAuth 2.0 client ID (Desktop app) for Google Calendar access."
+        },
+        "chaos.chronos.google.clientSecret": {
+          "type": "string",
+          "default": "",
+          "description": "Google OAuth 2.0 client secret for Google Calendar access."
+        },
+        "chaos.chronos.microsoft.clientId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional: your own Microsoft Entra Application (client) ID. Leave blank to use the built-in device code flow (no app registration required)."
+        },
+        "chaos.chronos.microsoft.tenantId": {
+          "type": "string",
+          "default": "common",
+          "description": "Microsoft Entra tenant ID. Use 'common' for multi-tenant apps (personal + work accounts). Use your specific tenant ID if the app registration is single-tenant."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "chaos-sidebar",
+          "title": "CHA_OS",
+          "icon": "media/chaos.svg"
+        }
+      ]
+    },
+    "views": {
+      "chaos-sidebar": [
+        {
+          "id": "chaos.dashboard",
+          "name": "CHA_OS Home",
+          "type": "webview"
+        },
+        {
+          "id": "chaos.inbox",
+          "name": "Inbox of Doom"
+        },
+        {
+          "id": "chaos.tasks",
+          "name": "Tiny Wins"
+        },
+        {
+          "id": "chaos.shopping",
+          "name": "Buy This Before You Forget"
+        },
+        {
+          "id": "chaos.notes",
+          "name": "Brain Fragments"
+        },
+        {
+          "id": "chaos.chronos",
+          "name": "Chronos"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "chaos.quickCapture",
+        "title": "CHA_OS: Quick Capture",
+        "icon": "$(add)"
+      },
+      {
+        "command": "chaos.openInbox",
+        "title": "CHA_OS: Open Inbox"
+      },
+      {
+        "command": "chaos.openHome",
+        "title": "CHA_OS: Open Home"
+      },
+      {
+        "command": "chaos.openInboxReview",
+        "title": "CHA_OS: Open Inbox Review",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "chaos.openTaskWorkbench",
+        "title": "CHA_OS: Open Task Workbench",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "chaos.processSelectedCapture",
+        "title": "Classify with AI",
+        "icon": "$(sparkle)",
+        "shortTitle": "Classify"
+      },
+      {
+        "command": "chaos.createTaskFromCapture",
+        "title": "Create Task",
+        "icon": "$(check)",
+        "shortTitle": "Task"
+      },
+      {
+        "command": "chaos.createShoppingItemFromCapture",
+        "title": "Create Shopping Item",
+        "icon": "$(shopping-cart)",
+        "shortTitle": "Shopping"
+      },
+      {
+        "command": "chaos.archiveCapture",
+        "title": "Archive",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "chaos.deleteCapture",
+        "title": "Delete",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "chaos.completeTask",
+        "title": "Complete Task",
+        "icon": "$(check)"
+      },
+      {
+        "command": "chaos.deleteTask",
+        "title": "Delete Task",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "chaos.reviewTaskDuplicates",
+        "title": "Review Duplicate Tasks"
+      },
+      {
+        "command": "chaos.toggleShoppingItem",
+        "title": "Check Off",
+        "icon": "$(check)"
+      },
+      {
+        "command": "chaos.deleteShoppingItem",
+        "title": "Delete",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "chaos.deleteNote",
+        "title": "Delete Note",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "chaos.runDailyReview",
+        "title": "CHA_OS: Run Daily Review",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "chaos.refreshAll",
+        "title": "CHA_OS: Refresh Views",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "chaos.openSettings",
+        "title": "CHA_OS: AI Settings",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "chaos.startMeeting",
+        "title": "CHA_OS: Meeting Mode",
+        "icon": "$(device-camera-video)"
+      },
+      {
+        "command": "chaos.openEmailSettings",
+        "title": "CHA_OS: Email Setup",
+        "icon": "$(mail)"
+      },
+      {
+        "command": "chaos.deleteSelectedCaptures",
+        "title": "Delete Selected",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "chaos.openChronos",
+        "title": "CHA_OS: Open Chronos",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "chaos.refreshChronos",
+        "title": "CHA_OS: Refresh Chronos",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "chaos.connectGoogleCalendar",
+        "title": "CHA_OS: Connect Google Calendar"
+      },
+      {
+        "command": "chaos.connectOutlookCalendar",
+        "title": "CHA_OS: Connect Outlook Calendar"
+      },
+      {
+        "command": "chaos.disconnectGoogleCalendar",
+        "title": "CHA_OS: Disconnect Google Calendar"
+      },
+      {
+        "command": "chaos.disconnectOutlookCalendar",
+        "title": "CHA_OS: Disconnect Outlook Calendar"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "chaos.startMeeting",
+        "key": "ctrl+shift+m",
+        "when": "!chaos.meetingActive"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "when": "view == chaos.dashboard",
+          "command": "chaos.quickCapture",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.dashboard",
+          "command": "chaos.runDailyReview",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.dashboard",
+          "command": "chaos.openSettings",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.dashboard",
+          "command": "chaos.openEmailSettings",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.inbox",
+          "command": "chaos.openInboxReview",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.inbox",
+          "command": "chaos.quickCapture",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.inbox",
+          "command": "chaos.deleteSelectedCaptures",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.tasks",
+          "command": "chaos.openTaskWorkbench",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.tasks",
+          "command": "chaos.reviewTaskDuplicates",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.inbox || view == chaos.tasks || view == chaos.shopping || view == chaos.notes || view == chaos.dashboard",
+          "command": "chaos.refreshAll",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.chronos",
+          "command": "chaos.openChronos",
+          "group": "navigation"
+        },
+        {
+          "when": "view == chaos.chronos",
+          "command": "chaos.refreshChronos",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.openInboxReview",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.processSelectedCapture",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.createTaskFromCapture",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.archiveCapture",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.processSelectedCapture",
+          "group": "1_classify"
+        },
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.createTaskFromCapture",
+          "group": "2_convert"
+        },
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.createShoppingItemFromCapture",
+          "group": "2_convert"
+        },
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.archiveCapture",
+          "group": "3_manage"
+        },
+        {
+          "when": "view == chaos.inbox && viewItem == captureItem",
+          "command": "chaos.deleteCapture",
+          "group": "3_manage"
+        },
+        {
+          "when": "view == chaos.tasks && viewItem == taskItem",
+          "command": "chaos.openTaskWorkbench",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.tasks && viewItem == taskItem",
+          "command": "chaos.completeTask",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.tasks && viewItem == taskItem",
+          "command": "chaos.deleteTask",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.tasks && viewItem == taskItem",
+          "command": "chaos.reviewTaskDuplicates",
+          "group": "1_actions"
+        },
+        {
+          "when": "view == chaos.tasks && viewItem == taskItem",
+          "command": "chaos.completeTask",
+          "group": "1_actions"
+        },
+        {
+          "when": "view == chaos.tasks && viewItem == taskItem",
+          "command": "chaos.deleteTask",
+          "group": "1_actions"
+        },
+        {
+          "when": "view == chaos.shopping && viewItem == shoppingItem",
+          "command": "chaos.toggleShoppingItem",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.shopping && viewItem == shoppingItem",
+          "command": "chaos.deleteShoppingItem",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.shopping && viewItem == shoppingItem",
+          "command": "chaos.toggleShoppingItem",
+          "group": "1_actions"
+        },
+        {
+          "when": "view == chaos.shopping && viewItem == shoppingItem",
+          "command": "chaos.deleteShoppingItem",
+          "group": "1_actions"
+        },
+        {
+          "when": "view == chaos.notes && viewItem == noteItem",
+          "command": "chaos.deleteNote",
+          "group": "inline"
+        },
+        {
+          "when": "view == chaos.notes && viewItem == noteItem",
+          "command": "chaos.deleteNote",
+          "group": "1_actions"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc --noEmit -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/vscode": "^1.96.0",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@fullcalendar/core": "^6.1.17",
+    "@fullcalendar/daygrid": "^6.1.17",
+    "@fullcalendar/list": "^6.1.17",
+    "@fullcalendar/timegrid": "^6.1.17"
+  }
+}

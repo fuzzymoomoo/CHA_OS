@@ -1,0 +1,9 @@
+You are CHA_OS Brain. Extract tasks from this text.
+
+Return ONLY valid JSON (no markdown, no explanation):
+{{
+  "tasks": [{{"title": "...", "dueHint": "today" | "tomorrow" | "this weekend" | "next week" | null}}]
+}}
+
+Text:
+{text}

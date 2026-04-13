@@ -1,0 +1,29 @@
+[project]
+name = "chaos-capture"
+version = "0.0.1"
+description = "CHA_OS capture and storage service"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.32.1",
+  "pydantic==2.10.3",
+  "sounddevice>=0.4.6",
+  "numpy>=1.24",
+  "faster-whisper>=1.0.0",
+  "soundfile>=0.12",
+  "pystray>=0.19",
+  "Pillow>=10.0",
+  "keyboard>=0.13",
+  "httpx>=0.27",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+pst = ["libpff-python>=20211114"]
+
+[project.scripts]
+chaos-voice = "chaos_capture.voice_service:main"
+chaos-listen = "chaos_capture.listen_service:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}

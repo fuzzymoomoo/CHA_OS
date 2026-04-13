@@ -1,0 +1,35 @@
+node_modules/
+out/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.claude/
+.vscode/
+*.code-workspace
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Local runtime state and private data
+data/dev/*.json
+data/dev/*.db
+data/dev/.chatgpt_session
+data/dev/audio/**
+data/dev/captures/**
+data/dev/images/**
+data/dev/exports/**
+data/dev/reviews/**
+data/dev/recovery/**
+data/dev/mempalace/**
+
+# Keep directory placeholders only
+!data/dev/.gitkeep
+!data/dev/audio/.gitkeep
+!data/dev/captures/.gitkeep
+!data/dev/images/.gitkeep
+!data/dev/exports/.gitkeep
+!data/dev/reviews/.gitkeep
+!data/dev/recovery/.gitkeep

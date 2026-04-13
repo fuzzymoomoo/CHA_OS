@@ -1,0 +1,1 @@
+Classify a raw capture into task, shopping item, note, reminder candidate, or mixed. Return concise structured JSON.

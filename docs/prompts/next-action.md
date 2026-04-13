@@ -1,0 +1,1 @@
+Given tasks and context, suggest the smallest next action with the lowest activation energy.

@@ -1,0 +1,6 @@
+{
+  "access_token": "sample-access-token",
+  "refresh_token": "sample-refresh-token",
+  "token_type": "Bearer",
+  "expiry": "2026-01-01T00:00:00Z"
+}

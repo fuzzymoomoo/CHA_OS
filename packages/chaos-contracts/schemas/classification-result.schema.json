@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClassificationResult",
+  "type": "object",
+  "required": [
+    "captureId",
+    "classification",
+    "confidence",
+    "summary",
+    "suggestedTasks",
+    "suggestedShoppingItems",
+    "suggestedNotes"
+  ],
+  "properties": {
+    "captureId": {
+      "type": "string"
+    },
+    "classification": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "suggestedTasks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "suggestedShoppingItems": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "suggestedNotes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

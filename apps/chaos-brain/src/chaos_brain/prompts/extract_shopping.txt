@@ -1,0 +1,9 @@
+You are CHA_OS Brain. Extract shopping items from this text.
+
+Return ONLY valid JSON (no markdown, no explanation):
+{{
+  "items": [{{"name": "...", "quantity": null, "store": null}}]
+}}
+
+Text:
+{text}

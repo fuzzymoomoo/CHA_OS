@@ -1,0 +1,31 @@
+Classify the following Listen Mode session for CHA_OS.
+
+Listen Mode is for stream-of-consciousness speech that should only produce tasks and shopping items in v1.
+
+Return ONLY this JSON, no other text:
+{{
+  "classification": "task" | "shopping" | "mixed",
+  "confidence": 0.0 to 1.0,
+  "summary": "One sentence summary.",
+  "suggestedTasks": [{{"title": "...", "dueHint": "today" | "tomorrow" | "this weekend" | "next week" | null, "notes": "why this task exists or null"}}],
+  "suggestedShoppingItems": [{{"name": "...", "quantity": null, "store": null, "notes": "supporting detail or null"}}],
+  "suggestedNotes": []
+}}
+
+Listen Mode extraction rules:
+- suggestedNotes must always be an empty array.
+- Statements of sufficiency do NOT become shopping items.
+  Examples: "we still have milk", "there is enough coffee for this week".
+- Depletion or replenishment statements DO become shopping items.
+  Examples: "eggs are finished", "running low on butter", "need more coffee next week".
+- Reminders, commitments, and follow-up actions become tasks.
+  Example: "don't forget to send the update about project y".
+- When both shopping and task items are present, classification must be "mixed".
+- Use shopping notes to preserve timing or nuance like "next week" when useful.
+
+Example input: "we still have milk. eggs are finished. don't forget to send the update about project y."
+Example output:
+{{"classification":"mixed","confidence":0.94,"summary":"Buy eggs and send the project update.","suggestedTasks":[{{"title":"Send the update about project y","dueHint":null,"notes":"Reminder captured during Listen Mode."}}],"suggestedShoppingItems":[{{"name":"Eggs","quantity":null,"store":null,"notes":"Finished at home."}}],"suggestedNotes":[]}}
+
+Listen session transcript:
+{text}
